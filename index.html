@@ -4,36 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'none'">
-  <title>Image Resizer: private, in your browser</title>
+  <title>Image Resizer: crop, rotate and resize privately</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+  <header>
     <a class="back" href="https://www.vladart.com/tools/">← VladArt tools</a>
     <h1>Image Resizer</h1>
-    <p class="lead">Shrink and compress pictures. They never leave your computer.</p>
+    <p>Crop, turn and resize. Your pictures never leave your computer.</p>
+  </header>
 
+  <p id="problem" role="alert"></p>
+
+  <section class="welcome">
     <label class="drop">
-      <span>Choose images or drop them anywhere</span>
-      <input id="files" type="file" accept="image/*" multiple>
+      <strong>Drop a picture here</strong>
+      <span>or paste it, or click to choose</span>
+      <input id="files" type="file" accept="image/*" multiple hidden>
     </label>
+    <button id="sample" type="button">Just playing? Try a sample</button>
+  </section>
 
-    <div class="options">
-      <label>Max width <input id="max-width" type="number" min="0" value="1600"></label>
-      <label>Max height <input id="max-height" type="number" min="0" value="1600"></label>
-      <label>Format
-        <select id="format">
-          <option value="image/jpeg">JPEG</option>
-          <option value="image/webp">WebP</option>
-          <option value="image/png">PNG</option>
-        </select>
+  <main class="editor">
+    <section class="workspace">
+      <div class="stage">
+        <div class="frame">
+          <canvas id="canvas"></canvas>
+          <div id="crop" tabindex="0" aria-label="Crop area. Drag it, or move it with the arrow keys.">
+            <b data-handle="nw"></b><b data-handle="n"></b><b data-handle="ne"></b><b data-handle="e"></b>
+            <b data-handle="se"></b><b data-handle="s"></b><b data-handle="sw"></b><b data-handle="w"></b>
+          </div>
+        </div>
+      </div>
+      <div class="turns">
+        <button id="left" type="button"><i>⟲</i>Left</button>
+        <button id="right" type="button"><i>⟳</i>Right</button>
+        <button id="mirror" type="button"><i>⇋</i>Mirror</button>
+        <button id="upside" type="button"><i>⇅</i>Flip</button>
+        <button id="reset" type="button"><i>✕</i>Reset</button>
+      </div>
+      <label class="dial">Straighten <output id="angle-value">0°</output>
+        <input id="angle" type="range" min="-45" max="45" step="1" value="0">
       </label>
-      <label>Quality <output id="quality-value">82</output>
-        <input id="quality" type="range" min="30" max="100" value="82">
-      </label>
-    </div>
+      <div id="strip" class="strip">
+        <label id="more" class="more" title="Add pictures">+<input id="add-files" type="file" accept="image/*" multiple hidden></label>
+      </div>
+    </section>
 
-    <ul id="results" aria-live="polite"></ul>
+    <aside>
+      <h2>Size</h2>
+      <div id="sizes" class="sizes"></div>
+      <div class="custom">
+        <label>Width <input id="width" type="number" min="1" max="12000" placeholder="auto"></label>
+        <label>Height <input id="height" type="number" min="1" max="12000" placeholder="auto"></label>
+      </div>
+      <h2>Crop shape</h2>
+      <div id="shapes" class="pills"></div>
+      <h2>Look</h2>
+      <div id="looks" class="pills"></div>
+      <h2>Save</h2>
+      <div class="custom">
+        <label>Format
+          <select id="format">
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </label>
+        <label>Quality <output id="quality-value">85</output>
+          <input id="quality" type="range" min="30" max="100" value="85">
+        </label>
+      </div>
+      <div class="finish">
+        <p id="result" aria-live="polite"></p>
+        <p id="warning" role="status"></p>
+        <button id="download" type="button">Download</button>
+        <button id="download-all" type="button" hidden>Download all with these settings</button>
+      </div>
+    </aside>
   </main>
   <script src="resize.js"></script>
   <script src="app.js"></script>

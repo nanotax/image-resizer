@@ -1,6 +1,6 @@
 # Image Resizer
 
-Resize and compress images in your browser. No server, no uploads, no build step.
+Crop, rotate, straighten, flip and resize pictures in your browser, with size presets and a few one-tap looks. No server, no uploads, no build step.
 
 Open `index.html`, or try it at https://www.vladart.com/tools/image-resizer/
 
