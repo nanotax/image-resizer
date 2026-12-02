@@ -9,7 +9,14 @@
 </head>
 <body>
   <header>
-    <a class="back" href="https://www.vladart.com/tools/">← VladArt tools</a>
+    <div class="top">
+      <a class="back" href="https://www.vladart.com/tools/">← VladArt tools</a>
+      <div id="levels" class="levels" role="group" aria-label="How many controls to show">
+        <button type="button" data-value="beginner" title="Pick what it's for, crop, download">Beginner</button>
+        <button type="button" data-value="power" title="All presets, crop shapes, looks, formats">Power</button>
+        <button type="button" data-value="expert" title="Exact sizes, quality and every icon setting">Expert</button>
+      </div>
+    </div>
     <h1>Image Resizer</h1>
     <p>Crop, turn, resize and make icons. Your pictures never leave your computer.</p>
   </header>
@@ -39,38 +46,44 @@
       <div class="turns">
         <button id="left" type="button"><i>⟲</i>Left</button>
         <button id="right" type="button"><i>⟳</i>Right</button>
-        <button id="mirror" type="button"><i>⇋</i>Mirror</button>
-        <button id="upside" type="button"><i>⇅</i>Flip</button>
+        <button id="mirror" class="power" type="button"><i>⇋</i>Mirror</button>
+        <button id="upside" class="power" type="button"><i>⇅</i>Flip</button>
         <button id="reset" type="button"><i>✕</i>Reset</button>
       </div>
-      <label class="dial">Straighten <output id="angle-value">0°</output>
+      <label class="dial power">Straighten <output id="angle-value">0°</output>
         <input id="angle" type="range" min="-45" max="45" step="1" value="0">
       </label>
-      <div id="strip" class="strip">
+      <div id="strip" class="strip power">
         <label id="more" class="more" title="Add pictures">+<input id="add-files" type="file" accept="image/*" multiple hidden></label>
       </div>
     </section>
 
     <aside>
-      <div id="modes" class="modes">
+      <div class="beginner-only">
+        <h2>What's it for?</h2>
+        <div id="purposes" class="purposes"></div>
+      </div>
+      <div id="modes" class="modes power">
         <button type="button" data-value="resize" aria-pressed="true">Resize</button>
         <button type="button" data-value="icons" aria-pressed="false">Make icons</button>
       </div>
-      <div class="resize-only">
+      <div class="resize-only power">
       <h2>Size</h2>
       <div id="sizes" class="sizes"></div>
-      <div class="custom">
+      <div class="custom expert">
         <label>Width <input id="width" type="number" min="1" max="12000" placeholder="auto"></label>
         <label>Height <input id="height" type="number" min="1" max="12000" placeholder="auto"></label>
       </div>
       </div>
-      <h2>Crop shape</h2>
-      <div id="shapes" class="pills"></div>
-      <h2>Look</h2>
-      <div id="looks" class="pills"></div>
+      <div class="power">
+        <h2>Crop shape</h2>
+        <div id="shapes" class="pills"></div>
+        <h2>Look</h2>
+        <div id="looks" class="pills"></div>
+      </div>
       <div class="resize-only">
-      <h2>Save</h2>
-      <div class="custom">
+      <h2 class="power">Save</h2>
+      <div class="custom power">
         <label>Format
           <select id="format">
             <option value="image/jpeg">JPEG</option>
@@ -78,7 +91,7 @@
             <option value="image/png">PNG</option>
           </select>
         </label>
-        <label>Quality <output id="quality-value">85</output>
+        <label class="expert">Quality <output id="quality-value">85</output>
           <input id="quality" type="range" min="30" max="100" value="85">
         </label>
       </div>
@@ -92,15 +105,15 @@
       <div class="icons-only">
         <h2>Icon packs</h2>
         <div id="packs" class="packs"></div>
-        <div id="icon-options">
+        <div id="icon-options" class="power">
           <h2>Placing</h2>
           <div class="row">
             <label><input type="radio" name="placing" value="fit" checked> Whole picture</label>
             <label><input type="radio" name="placing" value="fill"> Fill the square</label>
           </div>
-          <label class="dial">Margin <input id="margin" type="range" min="0" max="25" value="0"></label>
+          <label class="dial expert">Margin <input id="margin" type="range" min="0" max="25" value="0"></label>
           <div class="row">
-            <label><input id="transparent" type="checkbox" checked> Transparent where allowed</label>
+            <label class="expert"><input id="transparent" type="checkbox" checked> Transparent where allowed</label>
             <label>Background <input id="color" type="color" value="#ffffff"></label>
           </div>
         </div>
@@ -122,5 +135,6 @@
   <script src="icons.js"></script>
   <script src="app.js"></script>
   <script src="studio.js"></script>
+  <script src="levels.js"></script>
 </body>
 </html>
