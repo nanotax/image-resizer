@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'none'">
-  <title>Image Resizer: crop, rotate and resize privately</title>
+  <title>Image Resizer and Icon Maker: private, in your browser</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <a class="back" href="https://www.vladart.com/tools/">← VladArt tools</a>
     <h1>Image Resizer</h1>
-    <p>Crop, turn and resize. Your pictures never leave your computer.</p>
+    <p>Crop, turn, resize and make icons. Your pictures never leave your computer.</p>
   </header>
 
   <p id="problem" role="alert"></p>
@@ -52,16 +52,23 @@
     </section>
 
     <aside>
+      <div id="modes" class="modes">
+        <button type="button" data-value="resize" aria-pressed="true">Resize</button>
+        <button type="button" data-value="icons" aria-pressed="false">Make icons</button>
+      </div>
+      <div class="resize-only">
       <h2>Size</h2>
       <div id="sizes" class="sizes"></div>
       <div class="custom">
         <label>Width <input id="width" type="number" min="1" max="12000" placeholder="auto"></label>
         <label>Height <input id="height" type="number" min="1" max="12000" placeholder="auto"></label>
       </div>
+      </div>
       <h2>Crop shape</h2>
       <div id="shapes" class="pills"></div>
       <h2>Look</h2>
       <div id="looks" class="pills"></div>
+      <div class="resize-only">
       <h2>Save</h2>
       <div class="custom">
         <label>Format
@@ -81,9 +88,39 @@
         <button id="download" type="button">Download</button>
         <button id="download-all" type="button" hidden>Download all with these settings</button>
       </div>
+      </div>
+      <div class="icons-only">
+        <h2>Icon packs</h2>
+        <div id="packs" class="packs"></div>
+        <div id="icon-options">
+          <h2>Placing</h2>
+          <div class="row">
+            <label><input type="radio" name="placing" value="fit" checked> Whole picture</label>
+            <label><input type="radio" name="placing" value="fill"> Fill the square</label>
+          </div>
+          <label class="dial">Margin <input id="margin" type="range" min="0" max="25" value="0"></label>
+          <div class="row">
+            <label><input id="transparent" type="checkbox" checked> Transparent where allowed</label>
+            <label>Background <input id="color" type="color" value="#ffffff"></label>
+          </div>
+        </div>
+        <h2>Preview</h2>
+        <div class="previews">
+          <figure><canvas id="see-app" class="app"></canvas><figcaption>Phone</figcaption></figure>
+          <figure><canvas id="see-round" class="round"></canvas><figcaption>Round mask</figcaption></figure>
+          <figure><span class="tab"><canvas id="see-tab"></canvas>My site</span><figcaption>Browser tab</figcaption></figure>
+        </div>
+        <div class="finish">
+          <p id="icon-warning" class="note"></p>
+          <button id="make" type="button">Download icon pack (.zip)</button>
+          <p id="icon-status" class="note" role="status"></p>
+        </div>
+      </div>
     </aside>
   </main>
   <script src="resize.js"></script>
+  <script src="icons.js"></script>
   <script src="app.js"></script>
+  <script src="studio.js"></script>
 </body>
 </html>

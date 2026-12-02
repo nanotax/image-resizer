@@ -76,8 +76,7 @@ function drawCrop() {
   describe();
 }
 
-function render(item, type) {
-  const size = Resize.outputSize(item.crop, settings.size);
+function render(item, type, size = Resize.outputSize(item.crop, settings.size)) {
   const canvas = document.createElement("canvas");
   Object.assign(canvas, size);
   const context = canvas.getContext("2d", { willReadFrequently: settings.look !== "original" });
@@ -107,6 +106,7 @@ const bytes = (n) => (n < 1048576 ? `${Math.ceil(n / 1024)} KB` : `${(n / 104857
 let timer;
 let estimate = 0;
 function describe() {
+  if (document.body.dataset.mode === "icons") return studio.preview();
   const item = current;
   const size = Resize.outputSize(item.crop, settings.size);
   const enlarged = size.width > item.crop.width * 1.01 || size.height > item.crop.height * 1.01;
