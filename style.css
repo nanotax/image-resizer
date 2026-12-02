@@ -1,0 +1,20 @@
+:root { --wall: #ece6da; --ink: #1d1b18; --dot: #c8341c; --paper: #faf7f1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 17px/1.5 "Avenir Next", "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+.back { color: inherit; font-size: 14px; }
+h1 { font: 400 clamp(40px, 8vw, 68px)/1 "Bodoni 72", Didot, Georgia, serif; margin: 28px 0 8px; }
+.lead { margin: 0 0 28px; }
+.drop { display: grid; gap: 12px; justify-items: center; padding: 40px 20px; background: var(--paper); border: 1px dashed var(--ink); cursor: pointer; }
+.drop input { max-width: 100%; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 24px 0; }
+.options label { display: grid; gap: 4px; align-content: start; font-size: 14px; }
+input[type="number"], select { width: 100%; padding: 8px; font: inherit; background: var(--paper); border: 1px solid var(--ink); }
+input[type="range"] { width: 100%; accent-color: var(--dot); }
+#results { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+#results li { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; padding: 12px; background: var(--paper); }
+#results img { width: 96px; height: 72px; object-fit: contain; }
+#results p { margin: 0; overflow-wrap: anywhere; font-size: 15px; }
+#results a { background: var(--ink); color: var(--paper); padding: 8px 14px; text-decoration: none; }
+#results li.failed { display: block; border-left: 4px solid var(--dot); }
+@media (max-width: 520px) { #results li { grid-template-columns: 72px 1fr; } #results img { width: 72px; } #results a { grid-column: 1 / -1; text-align: center; } }
